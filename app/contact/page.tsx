@@ -24,7 +24,7 @@ const elsewhere = [
   { label: "GitHub", href: "https://github.com/B1Kjuu" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/gusi-joebeck-andrew" },
   { label: "Facebook", href: "https://www.facebook.com/b1kjuu" },
-  { label: "Instagram", href: "https://www.instagram.com/b1kjuu/" },
+  { label: "Instagram", href: "https://www.instagram.com/b1kjuu.studio/" },
 ];
 
 const whatsappNumber = "+63 994 158 6766";

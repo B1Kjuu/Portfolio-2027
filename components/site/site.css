@@ -349,3 +349,62 @@
   .sn { padding-inline: 16px; }
   .sn-resume { display: none; }
 }
+
+/* Email link: a small note under it when the address is copied */
+.em-link { position: relative; }
+.em-tip {
+  position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0;
+  padding: 6px 10px; border-radius: 8px; background: #1c1611; color: #efe6d6;
+  font-size: 13px; white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateY(-4px); transition: opacity 160ms ease, transform 200ms var(--ease-out, ease);
+}
+.em-tip[data-show] { opacity: 1; transform: none; }
+.sf .em-tip { top: auto; bottom: calc(100% + 6px); }
+@media (prefers-reduced-motion: reduce) { .em-tip { transition: none; } }
+
+/* ---------- doodle arrow pointing at About (Cut and Build pages) ---------- */
+.sn-about { position: relative; display: inline-flex; }
+.ab-doodle {
+  position: absolute;
+  top: calc(100% - 6px);
+  right: calc(50% - 24px); /* puts the arrow tip (24px from the svg's right edge) under the word */
+  width: 250px;
+  height: 150px;
+  overflow: visible;
+  pointer-events: none;
+}
+.ab-line, .ab-head {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+}
+.ab-line { animation: ab-line 3.2s ease-in-out infinite; }
+.ab-head { animation: ab-head 3.2s ease-in-out infinite; }
+.ab-note {
+  fill: var(--accent-text);
+  font-family: var(--font-caveat), cursive;
+  font-weight: 700;
+  font-size: 25px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ab-note 3.2s ease-in-out infinite;
+}
+@keyframes ab-line { 0% { stroke-dashoffset: 100; opacity: 1; } 45%, 80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ab-head { 0%, 40% { stroke-dashoffset: 100; opacity: 1; } 55%, 80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ab-note { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-1deg); } }
+.ab-mob { display: none; }
+/* Build page: its huge title fills the left, so the note goes down and to the right of About */
+.sn-tech .ab-desk { display: none; }
+.sn-tech .ab-mob { display: block; width: 250px; height: 163px; right: auto; left: calc(50% - 70px); top: calc(100% - 6px); }
+.sn-tech .ab-mob .ab-note { font-size: 19px; } /* svg is scaled up here: 19 units = 25px */
+/* phones: the title fills the left, so the note sits down and to the right of About */
+@media (max-width: 640px) {
+  .ab-desk { display: none; }
+  .ab-mob, .sn-tech .ab-mob { display: block; width: 190px; height: 124px; right: auto; left: calc(50% - 53px); top: calc(100% - 4px); }
+  .ab-mob .ab-note, .sn-tech .ab-mob .ab-note { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-line, .ab-head, .ab-note { animation: none; stroke-dashoffset: 0; }
+}

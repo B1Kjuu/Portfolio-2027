@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 // Runs before the first paint. Everyone enters through the landing page: a first visit to any
 // other address is sent to "/", where the opening curtain plays once per browser session.
-const ENTRY_GATE = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem("b1-entered")){d.setAttribute("data-entered","")}else if(location.pathname!=="/"){location.replace("/")}else{d.setAttribute("data-intro","")}}catch(e){}})()`;
+const ENTRY_GATE = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem("b1-entered")){d.setAttribute("data-entered","")}else if(location.pathname!=="/"){sessionStorage.setItem("b1-entered","1");d.setAttribute("data-entered","")}else{d.setAttribute("data-intro","")}}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

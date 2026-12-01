@@ -293,44 +293,6 @@ export const editorProjects : EditorItem[] = [
   },
   {
     type: "folder",
-    title: "Ads",
-    items: [
-      {
-        type: "video",
-        title: "Semo Ad",
-        description: "Cinematic food commercial: a family kitchen scene cut for warmth, carried by picture alone.",
-        poster: posterSemoAd,
-        length: "1:22",
-        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/semo-ad.mp4"
-      },
-      {
-        type: "video",
-        title: "Pool Builders",
-        description: "Trade-show promo mixing an on-site interview with cinematic cutaways, large type and a 3D globe graphic.",
-        poster: posterPoolBuilders,
-        length: "0:21",
-        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/pool-builders.mp4"
-      },
-      {
-        type: "video",
-        title: "Brenda Yip Ad",
-        description: "Property advice ad shot in a show flat, with accent-colour captions and on-screen keywords.",
-        poster: posterBrendaYipAd,
-        length: "1:03",
-        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/brenda-yip-ad.mp4"
-      },
-      {
-        type: "video",
-        title: "IBRA Ad",
-        description: "Desk-and-microphone ad with highlighted captions, colour flashes and a subscribe prompt.",
-        poster: posterIbraAd,
-        length: "0:26",
-        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/ibra-ad.mp4"
-      },
-    ]
-  },
-  {
-    type: "folder",
     title: "DTC Ads",
     items: [
       {
@@ -392,6 +354,44 @@ export const editorProjects : EditorItem[] = [
         poster: posterVirtualTryOnAd,
         length: "0:25",
         videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/virtual-try-on-ad.mp4"
+      },
+    ]
+  },
+  {
+    type: "folder",
+    title: "Ads",
+    items: [
+      {
+        type: "video",
+        title: "Semo Ad",
+        description: "Cinematic food commercial: a family kitchen scene cut for warmth, carried by picture alone.",
+        poster: posterSemoAd,
+        length: "1:22",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/semo-ad.mp4"
+      },
+      {
+        type: "video",
+        title: "Pool Builders",
+        description: "Trade-show promo mixing an on-site interview with cinematic cutaways, large type and a 3D globe graphic.",
+        poster: posterPoolBuilders,
+        length: "0:21",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/pool-builders.mp4"
+      },
+      {
+        type: "video",
+        title: "Brenda Yip Ad",
+        description: "Property advice ad shot in a show flat, with accent-colour captions and on-screen keywords.",
+        poster: posterBrendaYipAd,
+        length: "1:03",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/brenda-yip-ad.mp4"
+      },
+      {
+        type: "video",
+        title: "IBRA Ad",
+        description: "Desk-and-microphone ad with highlighted captions, colour flashes and a subscribe prompt.",
+        poster: posterIbraAd,
+        length: "0:26",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/ibra-ad.mp4"
       },
     ]
   },

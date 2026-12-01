@@ -20,7 +20,7 @@ const ENTRY_GATE = `(function(){try{var d=document.documentElement;if(sessionSto
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hanken.variable} ${archivo.variable} ${fraunces.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${hanken.variable} ${archivo.variable} ${fraunces.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ENTRY_GATE }} />
       </head>

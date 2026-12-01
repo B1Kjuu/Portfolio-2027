@@ -51,6 +51,7 @@ import posterThreeForgottenTricks from "@/assets/posters/three-forgotten-tricks.
 import posterToBeAMillionaire from "@/assets/posters/to-be-a-millionaire.jpg";
 import posterTridentDigital from "@/assets/posters/trident-digital.jpg";
 import posterWhyMicromanagingMeansTrustIssues from "@/assets/posters/why-micromanaging-means-trust-issues.jpg";
+import posterJevonbabyAd from "@/assets/posters/jevonbaby-ad.jpg";
 import posterTruskinSerum from "@/assets/posters/truskin-serum.jpg";
 import posterSheriCalmingBed from "@/assets/posters/sheri-calming-bed.jpg";
 import posterWacacoNanopresso from "@/assets/posters/wacaco-nanopresso.jpg";
@@ -304,6 +305,15 @@ export const editorProjects : EditorItem[] = [
     type: "folder",
     title: "DTC Ads",
     items: [
+      {
+        type: "video",
+        title: "Jevonbaby Ad",
+        description: "Meta ad for a wearable breast pump: old way vs new way, with sticky-note callouts, bold captions and a branded end card.",
+        client: "Jevonbaby",
+        poster: posterJevonbabyAd,
+        length: "0:44",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/jevonbaby-ad.mp4"
+      },
       {
         type: "video",
         title: "TruSkin Vitamin C Serum",

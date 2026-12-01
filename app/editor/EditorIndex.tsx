@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EditorItem } from "@/lib/content";
 import { label, slug } from "@/lib/slug";
+import { previewOf } from "@/lib/media";
 
 type Video = EditorItem & { id: number; folder: string };
 
@@ -20,6 +21,8 @@ const PlayIcon = () => (
 
 // The Cut page is a wall of videos. Each tile is a still frame that plays on hover and
 // opens the player on click; the words (description, format) live in the player.
+// Once the small preview clips exist (lib/media.ts), tiles also play by themselves while
+// they are on screen, on phones too, and stop when they scroll away.
 export default function EditorIndex({ folders, featured = [] }: { folders: EditorItem[]; featured?: string[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
@@ -68,6 +71,31 @@ export default function EditorIndex({ folders, featured = [] }: { folders: Edito
     window.clearTimeout(hoverTimer.current);
     setHoverId(null);
   };
+
+  // Play-on-scroll: tiles mostly on screen play their preview. Only with previews (small
+  // files), and not for reduced motion or data saver; otherwise inView stays empty.
+  const [inView, setInView] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const ok =
+      !!previewOf(all[0]?.videoUrl) && !saveData && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!ok) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        setInView((prev) => {
+          const next = new Set(prev);
+          for (const e of entries) {
+            const key = (e.target as HTMLElement).dataset.key!;
+            if (e.isIntersecting) next.add(key);
+            else next.delete(key);
+          }
+          return next;
+        }),
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll<HTMLElement>(".ep-tile[data-key]").forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, [all, q]);
   // React can drop the muted attribute, and unmuted autoplay is blocked: set it by hand.
   const playMuted = (el: HTMLVideoElement | null) => {
     if (!el) return;
@@ -117,6 +145,7 @@ export default function EditorIndex({ folders, featured = [] }: { folders: Edito
           className="ep-tile"
           style={{ "--ar": String(ratio) } as React.CSSProperties}
           data-wide={ratio > 1 || undefined}
+          data-key={key}
           onClick={() => open(video)}
           onPointerEnter={(e) => enterTile(key, e)}
           onPointerLeave={leaveTile}
@@ -128,7 +157,9 @@ export default function EditorIndex({ folders, featured = [] }: { folders: Edito
           ) : (
             <span className="ep-tileFallback" aria-hidden>{video.title}</span>
           )}
-          {hoverId === key && <video ref={playMuted} src={video.videoUrl} loop playsInline preload="metadata" />}
+          {(hoverId === key || inView.has(key)) && (
+            <video ref={playMuted} src={previewOf(video.videoUrl) ?? video.videoUrl} loop muted playsInline preload="auto" />
+          )}
           <span className="ep-tilePlay" aria-hidden><PlayIcon /></span>
           {video.length && <span className="ep-tileTime" aria-hidden>{video.length}</span>}
           <span className="ep-tileName" aria-hidden>
@@ -212,7 +243,12 @@ export default function EditorIndex({ folders, featured = [] }: { folders: Edito
       >
         {playing && (
           <div className="ep-player">
-            <div className="ep-frame" data-loading={loading || undefined} aria-busy={loading}>
+            <div
+              className="ep-frame"
+              data-loading={loading || undefined}
+              aria-busy={loading}
+              style={playing.poster ? ({ "--ar": String(playing.poster.width / playing.poster.height) } as React.CSSProperties) : undefined}
+            >
               <video
                 key={playing.videoUrl}
                 src={playing.videoUrl}

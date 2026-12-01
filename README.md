@@ -43,3 +43,9 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`.
   their class exports, so styles are plain CSS with prefixed class names (`sp-`, `tp-`,
   `ep-`, `sn-`).
 - Videos are streamed from external storage; the URLs are in `lib/content.ts`.
+
+## Cut page videos
+Full videos live in Azure Blob Storage (`videos` container); their URLs are in `lib/content.ts`.
+`npm run videos` (needs ffmpeg) makes web copies in `media-out/videos/`: full videos at 1080p max with
+faststart, plus 8-second silent previews under `previews/`. Upload that folder over the container
+(same names), then set `PREVIEWS_READY = true` in `lib/media.ts` so wall tiles play on scroll as well as hover.

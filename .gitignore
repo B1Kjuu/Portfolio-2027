@@ -42,3 +42,7 @@ next-env.d.ts
 
 # third-party Claude design skills (installed locally, ~45 MB)
 /.claude/skills/
+
+# web video copies (npm run videos)
+/media-work/
+/media-out/

@@ -50,6 +50,13 @@ import posterThreeForgottenTricks from "@/assets/posters/three-forgotten-tricks.
 import posterToBeAMillionaire from "@/assets/posters/to-be-a-millionaire.jpg";
 import posterTridentDigital from "@/assets/posters/trident-digital.jpg";
 import posterWhyMicromanagingMeansTrustIssues from "@/assets/posters/why-micromanaging-means-trust-issues.jpg";
+import posterTruskinSerum from "@/assets/posters/truskin-serum.jpg";
+import posterSheriCalmingBed from "@/assets/posters/sheri-calming-bed.jpg";
+import posterWacacoNanopresso from "@/assets/posters/wacaco-nanopresso.jpg";
+import posterMantaSleepMask from "@/assets/posters/manta-sleep-mask.jpg";
+import posterStoreAssistantAd from "@/assets/posters/store-assistant-ad.jpg";
+import posterMeditationAppUgc from "@/assets/posters/meditation-app-ugc.jpg";
+import posterVirtualTryOnAd from "@/assets/posters/virtual-try-on-ad.jpg";
 
 export type TechProject = {
   title: string;
@@ -319,6 +326,72 @@ export const editorProjects : EditorItem[] = [
         poster: posterIbraAd,
         length: "0:26",
         videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/client-work/ibra-ad.mp4"
+      },
+    ]
+  },
+  {
+    type: "folder",
+    title: "DTC Ads",
+    items: [
+      {
+        type: "video",
+        title: "TruSkin Vitamin C Serum",
+        description: "UGC-style selfie testimonial with word-by-word captions and a shop card end screen. AI-generated spec ad, not affiliated with the brand.",
+        client: "Spec ad",
+        poster: posterTruskinSerum,
+        length: "0:25",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/truskin-serum.mp4"
+      },
+      {
+        type: "video",
+        title: "Best Friends by Sheri",
+        description: "Problem-and-fix ad for a calming dog bed: handwritten callouts, warm grade and a storybook end card. AI-generated spec ad, not affiliated with the brand.",
+        client: "Spec ad",
+        poster: posterSheriCalmingBed,
+        length: "0:22",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/sheri-calming-bed.mp4"
+      },
+      {
+        type: "video",
+        title: "Wacaco Nanopresso",
+        description: "Four-step outdoor demo with numbered steps, spec callouts and a product end card. AI-generated spec ad, not affiliated with the brand.",
+        client: "Spec ad",
+        poster: posterWacacoNanopresso,
+        length: "0:21",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/wacaco-nanopresso.mp4"
+      },
+      {
+        type: "video",
+        title: "Manta Sleep Mask",
+        description: "Before-and-after sleep story in a dark minimal look, with a feature callout and product end card. AI-generated spec ad, not affiliated with the brand.",
+        client: "Spec ad",
+        poster: posterMantaSleepMask,
+        length: "0:23",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/manta-sleep-mask.mp4"
+      },
+      {
+        type: "video",
+        title: "Store Assistant Ad",
+        description: "Talking-head explainer for an AI shopping assistant, cut between presenter and on-screen store demos.",
+        poster: posterStoreAssistantAd,
+        length: "0:18",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/store-assistant-ad.mp4"
+      },
+      {
+        type: "video",
+        title: "Meditation App UGC",
+        description: "Creator-style UGC ad: handheld phone demo of a meditation app, talking straight to camera.",
+        poster: posterMeditationAppUgc,
+        length: "0:16",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/meditation-app-ugc.mp4"
+      },
+      {
+        type: "video",
+        title: "Virtual Try-On Ad",
+        description: "Landscape fashion-tech ad: body scan, virtual fitting and an online try-on, told in short text beats.",
+        poster: posterVirtualTryOnAd,
+        length: "0:25",
+        videoUrl: "https://b1kjuumedia2026.blob.core.windows.net/videos/dtc-ads/virtual-try-on-ad.mp4"
       },
     ]
   },
